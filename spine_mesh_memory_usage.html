@@ -1,0 +1,3216 @@
+﻿<!DOCTYPE html>
+<html lang='zh-CN'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Spine Group 数据报表</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Microsoft YaHei', sans-serif; }
+        body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 30px; min-height: 100vh; }
+        .container { max-width: 1400px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%); color: white; padding: 25px 30px; }
+        .header h1 { font-size: 28px; margin-bottom: 8px; }
+        .header p { opacity: 0.9; font-size: 14px; }
+        .stats { background: #f8f9fa; padding: 15px 30px; border-bottom: 1px solid #dee2e6; display: flex; justify-content: space-between; }
+        .stat-item { text-align: center; }
+        .stat-value { font-size: 24px; font-weight: bold; color: #4b6cb7; }
+        .stat-label { font-size: 12px; color: #6c757d; margin-top: 5px; }
+        table { width: 100%; border-collapse: collapse; }
+        thead { background: #e9ecef; }
+        th { padding: 18px 15px; text-align: left; font-weight: 600; color: #495057; border-bottom: 2px solid #dee2e6; }
+        td { padding: 15px; border-bottom: 1px solid #e9ecef; vertical-align: top; }
+        tbody tr { transition: background-color 0.2s; }
+        tbody tr:hover { background-color: #f8f9fa; }
+        .group-name { font-weight: 600; color: #2c3e50; }
+        .size-cell { font-weight: 600; }
+        .mesh-count { display: inline-block; background: #e3f2fd; color: #1976d2; padding: 3px 8px; border-radius: 12px; font-size: 12px; }
+        .mesh-list { margin-top: 8px; }
+        .mesh-item { background: #f8f9fa; padding: 6px 10px; margin: 3px 0; border-radius: 6px; border-left: 3px solid #4b6cb7; font-size: 13px; display: flex; justify-content: space-between; }
+        .mesh-name { color: #495057; }
+        .mesh-size { color: #6c757d; font-weight: 500; }
+        .footer { text-align: center; padding: 20px; color: #6c757d; font-size: 13px; border-top: 1px solid #dee2e6; }
+        .sort-indicator::after { content: ' ▼'; font-size: 10px; opacity: 0.7; }
+        .size-bar { height: 6px; background: #e9ecef; border-radius: 3px; margin-top: 8px; overflow: hidden; }
+        .size-fill { height: 100%; background: linear-gradient(90deg, #4b6cb7, #182848); border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class='container'>
+        <div class='header'>
+            <h1>📊 Spine Group 数据分析报表</h1>
+            <p>数据已按 totalSize 降序排列 | 生成时间：2026-01-15 18:18:54</p>
+        </div>
+        <div class='stats'>
+            <div class='stat-item'>
+                <div class='stat-value'>98</div>
+                <div class='stat-label'>总组数</div>
+            </div>
+            <div class='stat-item'>
+                <div class='stat-value'>212.47</div>
+                <div class='stat-label'>总大小</div>
+            </div>
+            <div class='stat-item'>
+                <div class='stat-value'>417</div>
+                <div class='stat-label'>总Mesh数</div>
+            </div>
+            <div class='stat-item'>
+                <div class='stat-value'>2.17</div>
+                <div class='stat-label'>平均大小</div>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>组名</th>
+                    <th class='sort-indicator'>总大小</th>
+                    <th>Mesh列表</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td><span class='group-name'>Pinball</span></td>
+                    <td class='size-cell'>
+                        19.47
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 100%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>14 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>qiu</span>
+                                <span class='mesh-size'>4.04</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>deng</span>
+                                <span class='mesh-size'>2.87</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>diban</span>
+                                <span class='mesh-size'>2.41</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>jiangli_2</span>
+                                <span class='mesh-size'>1.94</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>jiangli_1</span>
+                                <span class='mesh-size'>1.82</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>jiangli_3</span>
+                                <span class='mesh-size'>1.60</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>tanhuang</span>
+                                <span class='mesh-size'>1.00</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>qiu_deng</span>
+                                <span class='mesh-size'>0.98</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>casting_vfx</span>
+                                <span class='mesh-size'>0.81</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>casting_tubiao1</span>
+                                <span class='mesh-size'>0.41</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>casting_tubiao2</span>
+                                <span class='mesh-size'>0.41</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>casting_tubiao3</span>
+                                <span class='mesh-size'>0.41</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Pinball_U</span>
+                                <span class='mesh-size'>0.40</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>casting_hit_vfx</span>
+                                <span class='mesh-size'>0.37</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td><span class='group-name'>MinerMole</span></td>
+                    <td class='size-cell'>
+                        15.70
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 80.61143%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>mole</span>
+                                <span class='mesh-size'>13.25</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>hole</span>
+                                <span class='mesh-size'>2.28</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>hole_readycasting_youhua</span>
+                                <span class='mesh-size'>0.17</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td><span class='group-name'>luobojing</span></td>
+                    <td class='size-cell'>
+                        9.71
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 49.856%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>22 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_collect</span>
+                                <span class='mesh-size'>5.44</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_luobo</span>
+                                <span class='mesh-size'>1.90</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_zhongjian_1_lv2</span>
+                                <span class='mesh-size'>0.31</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_zhongjian_2_lv2</span>
+                                <span class='mesh-size'>0.25</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_zhongjian_3_lv2</span>
+                                <span class='mesh-size'>0.25</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_idle_yezi</span>
+                                <span class='mesh-size'>0.24</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_head_lv2</span>
+                                <span class='mesh-size'>0.23</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_di_lv2</span>
+                                <span class='mesh-size'>0.21</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_posui_lv3to2</span>
+                                <span class='mesh-size'>0.13</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_posui_lv2to1</span>
+                                <span class='mesh-size'>0.12</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_posui_lv1to0</span>
+                                <span class='mesh-size'>0.10</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_zhongjian_1_lv3</span>
+                                <span class='mesh-size'>0.09</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_zhongjian_2_lv3</span>
+                                <span class='mesh-size'>0.09</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_head_lv3</span>
+                                <span class='mesh-size'>0.09</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_zhongjian_3_lv3</span>
+                                <span class='mesh-size'>0.09</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_di_lv3</span>
+                                <span class='mesh-size'>0.08</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_click_lv1</span>
+                                <span class='mesh-size'>0.06</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_di_lv1</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_head_lv1</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_zhongjian_2_lv1</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_zhongjian_3_lv1</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>luobojing_zhongjian_1_lv1</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td><span class='group-name'>RoofLeaf</span></td>
+                    <td class='size-cell'>
+                        9.58
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 49.18233%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>6 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>hua</span>
+                                <span class='mesh-size'>3.68</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>shuye1</span>
+                                <span class='mesh-size'>2.27</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>shuye2</span>
+                                <span class='mesh-size'>2.21</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>wa</span>
+                                <span class='mesh-size'>1.39</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>shuye_state</span>
+                                <span class='mesh-size'>0.02</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>hua_state</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td><span class='group-name'>PacmanV2</span></td>
+                    <td class='size-cell'>
+                        7.06
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 36.24031%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>4 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Pacman_benti</span>
+                                <span class='mesh-size'>4.07</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Pacman_shoubi</span>
+                                <span class='mesh-size'>2.87</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Casting_Ray</span>
+                                <span class='mesh-size'>0.08</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Hit_Vfx</span>
+                                <span class='mesh-size'>0.05</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td><span class='group-name'>CrystalStone</span></td>
+                    <td class='size-cell'>
+                        6.72
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 34.50153%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>6 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>crystal_stone</span>
+                                <span class='mesh-size'>6.04</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>crystal_stone_yanjing</span>
+                                <span class='mesh-size'>0.24</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>crystal_stone_vfx</span>
+                                <span class='mesh-size'>0.20</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>crystal_stone_nengliang</span>
+                                <span class='mesh-size'>0.18</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>crystal_stone_moliniao_vfx</span>
+                                <span class='mesh-size'>0.05</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>crystal_stone_state</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td><span class='group-name'>lovebirds</span></td>
+                    <td class='size-cell'>
+                        5.87
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 30.12922%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>5 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>lovebirds</span>
+                                <span class='mesh-size'>3.36</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>lovebirds_casting</span>
+                                <span class='mesh-size'>1.44</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>lovebirds_idle_vfx</span>
+                                <span class='mesh-size'>0.43</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>lovebirds_yezi</span>
+                                <span class='mesh-size'>0.37</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>lovebirds_yezi_vfx</span>
+                                <span class='mesh-size'>0.27</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td><span class='group-name'>SideMagicCloud</span></td>
+                    <td class='size-cell'>
+                        5.52
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 28.37205%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>5 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>MagicCloud_heng</span>
+                                <span class='mesh-size'>2.49</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>MagicCloud_dian</span>
+                                <span class='mesh-size'>1.64</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>MagicCloud_shu</span>
+                                <span class='mesh-size'>1.02</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>MagicCloud_vfx</span>
+                                <span class='mesh-size'>0.27</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>dige_vfx</span>
+                                <span class='mesh-size'>0.11</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td><span class='group-name'>Cattery</span></td>
+                    <td class='size-cell'>
+                        5.38
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 27.65254%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>10 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Cattery</span>
+                                <span class='mesh-size'>3.09</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Cattery_vfx</span>
+                                <span class='mesh-size'>0.73</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Cattery_casting_guanzi</span>
+                                <span class='mesh-size'>0.53</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Cattery_idle_vfx</span>
+                                <span class='mesh-size'>0.38</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Cattery_tuowei</span>
+                                <span class='mesh-size'>0.18</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Cattery_zhua</span>
+                                <span class='mesh-size'>0.17</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Meow</span>
+                                <span class='mesh-size'>0.15</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Meow_posui_lv1to0</span>
+                                <span class='mesh-size'>0.09</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Meow_posui_lv2to1</span>
+                                <span class='mesh-size'>0.05</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Meow_state</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td><span class='group-name'>caoduozhu</span></td>
+                    <td class='size-cell'>
+                        4.36
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 22.38422%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>16 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>caoduozhu</span>
+                                <span class='mesh-size'>1.47</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>caoduo</span>
+                                <span class='mesh-size'>1.05</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>caoduo_change_lv2to1_vfx</span>
+                                <span class='mesh-size'>0.22</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>caoduozhu_change_zhu_lv2to1_vfx</span>
+                                <span class='mesh-size'>0.22</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>caoduo_change_lv3to2_vfx</span>
+                                <span class='mesh-size'>0.20</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>caoduozhu_change_zhu_lv3to2_vfx</span>
+                                <span class='mesh-size'>0.19</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>caoduo_change_lv5to4_vfx</span>
+                                <span class='mesh-size'>0.17</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>caoduo_change_lv4to3_vfx</span>
+                                <span class='mesh-size'>0.16</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>caoduozhu_casting_zhu_3</span>
+                                <span class='mesh-size'>0.16</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>caoduozhu_casting_zhu_vfx</span>
+                                <span class='mesh-size'>0.13</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>caoduo_yanwu</span>
+                                <span class='mesh-size'>0.13</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>caoduo_change_lv1to0_vfx</span>
+                                <span class='mesh-size'>0.12</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>caoduozhu_casting_yan</span>
+                                <span class='mesh-size'>0.07</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>caoduozhu_casting_zhu_2</span>
+                                <span class='mesh-size'>0.05</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>caoduo_state</span>
+                                <span class='mesh-size'>0.02</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>caoduozhu_state</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td><span class='group-name'>Pacman</span></td>
+                    <td class='size-cell'>
+                        4.22
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 21.6629%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Pacman_benti</span>
+                                <span class='mesh-size'>3.09</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Pacman_shoubi</span>
+                                <span class='mesh-size'>0.70</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>PacmanDen</span>
+                                <span class='mesh-size'>0.43</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td><span class='group-name'>MusicBoxV2</span></td>
+                    <td class='size-cell'>
+                        4.21
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 21.62961%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>5 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>niao</span>
+                                <span class='mesh-size'>3.29</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>yuefu</span>
+                                <span class='mesh-size'>0.54</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>change_vfx</span>
+                                <span class='mesh-size'>0.16</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>yaogan</span>
+                                <span class='mesh-size'>0.15</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>shouji</span>
+                                <span class='mesh-size'>0.07</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>13</td>
+                    <td><span class='group-name'>GenieLamp</span></td>
+                    <td class='size-cell'>
+                        4.15
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 21.28759%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>GenieLamp</span>
+                                <span class='mesh-size'>3.42</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>GenieLamp_vfx</span>
+                                <span class='mesh-size'>0.56</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>casting_vfx</span>
+                                <span class='mesh-size'>0.17</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>14</td>
+                    <td><span class='group-name'>SiegeLargeHouse</span></td>
+                    <td class='size-cell'>
+                        4.14
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 21.25732%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>jianlao3</span>
+                                <span class='mesh-size'>3.46</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>jianlao3_vfx</span>
+                                <span class='mesh-size'>0.68</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>15</td>
+                    <td><span class='group-name'>CandyBombCart</span></td>
+                    <td class='size-cell'>
+                        4.10
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 21.05368%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>5 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>CandyBombCart</span>
+                                <span class='mesh-size'>3.30</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>CandyBombCart_vfx</span>
+                                <span class='mesh-size'>0.52</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>CandyBombCart_zhadan</span>
+                                <span class='mesh-size'>0.16</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>CandyBombCart_zhadantang</span>
+                                <span class='mesh-size'>0.07</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>CandyBombCart_daodan</span>
+                                <span class='mesh-size'>0.06</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>16</td>
+                    <td><span class='group-name'>RoofCat</span></td>
+                    <td class='size-cell'>
+                        3.99
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 20.49904%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>cat</span>
+                                <span class='mesh-size'>3.49</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>cat_move</span>
+                                <span class='mesh-size'>0.51</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>17</td>
+                    <td><span class='group-name'>FickleCard</span></td>
+                    <td class='size-cell'>
+                        3.96
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 20.332%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>9 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>baibianpai_lv2</span>
+                                <span class='mesh-size'>1.25</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>baibianpai_lv1_shuangmoliniao</span>
+                                <span class='mesh-size'>0.68</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>baibianpai_lv1_hengshusixiang</span>
+                                <span class='mesh-size'>0.60</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>baibianpai_lv1_moliniao</span>
+                                <span class='mesh-size'>0.49</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>baibianpai_lv1_baozha</span>
+                                <span class='mesh-size'>0.45</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>baibianpai_casting_moliniao_vfx</span>
+                                <span class='mesh-size'>0.25</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>baibianpai_casting_vfx</span>
+                                <span class='mesh-size'>0.16</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>baibianpai_casting_shuangmo_vfx</span>
+                                <span class='mesh-size'>0.07</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>baibianpai_state_lv3</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>18</td>
+                    <td><span class='group-name'>StarJar</span></td>
+                    <td class='size-cell'>
+                        3.90
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 20.00649%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>5 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>StarJar_benti</span>
+                                <span class='mesh-size'>3.36</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>StarJar_vfx</span>
+                                <span class='mesh-size'>0.20</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>StarJar_vfx_dian</span>
+                                <span class='mesh-size'>0.13</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>StarJar_vfx_shexian</span>
+                                <span class='mesh-size'>0.11</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>StarJar_casting_lv1_vfx</span>
+                                <span class='mesh-size'>0.10</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>19</td>
+                    <td><span class='group-name'>Flowerbed</span></td>
+                    <td class='size-cell'>
+                        3.34
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 17.13811%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>8 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Flowerbed</span>
+                                <span class='mesh-size'>1.66</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Flowerbed_huatian_vfx</span>
+                                <span class='mesh-size'>0.44</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Flowerbed_change_lv2to1_vfx</span>
+                                <span class='mesh-size'>0.42</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Flowerbed_xiao</span>
+                                <span class='mesh-size'>0.31</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Flowerbed_change_lv1to0_xiaoshi_vfx</span>
+                                <span class='mesh-size'>0.19</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Flowerbed_casting_vfx</span>
+                                <span class='mesh-size'>0.18</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Flowerbed_huatian</span>
+                                <span class='mesh-size'>0.12</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Flowerbed_bgglow</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>20</td>
+                    <td><span class='group-name'>ButterflyDome</span></td>
+                    <td class='size-cell'>
+                        3.25
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 16.71266%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>6 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ButterflyDome_change_vfx</span>
+                                <span class='mesh-size'>0.77</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ButterflyDome_idle_vfx</span>
+                                <span class='mesh-size'>0.59</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ButterflyDome_9ge</span>
+                                <span class='mesh-size'>0.57</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ButterflyDome_4ge</span>
+                                <span class='mesh-size'>0.56</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ButterflyDome_1ge</span>
+                                <span class='mesh-size'>0.50</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ButterflyDome_change_tolv0_vfx</span>
+                                <span class='mesh-size'>0.27</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>21</td>
+                    <td><span class='group-name'>TopHatRabbit</span></td>
+                    <td class='size-cell'>
+                        3.15
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 16.15748%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>5 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>TopHatRabbit_S</span>
+                                <span class='mesh-size'>1.06</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>TopHatRabbit_F</span>
+                                <span class='mesh-size'>1.05</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>TopHatRabbit_B</span>
+                                <span class='mesh-size'>0.90</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>TopHatRabbit_casting_vfx_shexian</span>
+                                <span class='mesh-size'>0.09</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>TopHatRabbit_casting_vfx_shengcheng</span>
+                                <span class='mesh-size'>0.04</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>22</td>
+                    <td><span class='group-name'>GlowFlower</span></td>
+                    <td class='size-cell'>
+                        2.97
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 15.25317%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>yanhauhe</span>
+                                <span class='mesh-size'>2.27</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>change_vfx</span>
+                                <span class='mesh-size'>0.61</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>change_vfx_U</span>
+                                <span class='mesh-size'>0.09</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>23</td>
+                    <td><span class='group-name'>SpecialBoxV2</span></td>
+                    <td class='size-cell'>
+                        2.82
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 14.4982%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>1 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SpecialBox</span>
+                                <span class='mesh-size'>2.82</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>24</td>
+                    <td><span class='group-name'>LobularPile</span></td>
+                    <td class='size-cell'>
+                        2.62
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 13.45877%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>4 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>stake_leaf_benti</span>
+                                <span class='mesh-size'>2.23</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>stake_leaf_change_lv1tolv0</span>
+                                <span class='mesh-size'>0.15</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>stake_leaf_change_lv3tolv2</span>
+                                <span class='mesh-size'>0.13</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>stake_leaf_change_lv2tolv1</span>
+                                <span class='mesh-size'>0.12</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>25</td>
+                    <td><span class='group-name'>SiegeWoodenPier</span></td>
+                    <td class='size-cell'>
+                        2.60
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 13.3722%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>jianlao1</span>
+                                <span class='mesh-size'>1.74</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>jianlao1-vfx</span>
+                                <span class='mesh-size'>0.86</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>26</td>
+                    <td><span class='group-name'>HoneyBottle</span></td>
+                    <td class='size-cell'>
+                        2.41
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 12.35529%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>4 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>honey_bottle_benti</span>
+                                <span class='mesh-size'>2.17</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>honey_bottle_lv1tolv0_posui</span>
+                                <span class='mesh-size'>0.09</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>honey_bottle_lv2tolv1_posui</span>
+                                <span class='mesh-size'>0.08</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>honey_bottle_lv3tolv2_posui</span>
+                                <span class='mesh-size'>0.07</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>27</td>
+                    <td><span class='group-name'>GridMole</span></td>
+                    <td class='size-cell'>
+                        2.21
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 11.36005%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>GridMole_benti</span>
+                                <span class='mesh-size'>1.61</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>GridMole_dige</span>
+                                <span class='mesh-size'>0.41</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>GridMole_vfx</span>
+                                <span class='mesh-size'>0.20</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>28</td>
+                    <td><span class='group-name'>Squid</span></td>
+                    <td class='size-cell'>
+                        2.03
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 10.43902%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>5 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>squid_fugai</span>
+                                <span class='mesh-size'>0.74</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>squid_vfx</span>
+                                <span class='mesh-size'>0.52</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>squid_di</span>
+                                <span class='mesh-size'>0.47</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>squid_ball</span>
+                                <span class='mesh-size'>0.23</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>squid_ball_fugai</span>
+                                <span class='mesh-size'>0.08</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>29</td>
+                    <td><span class='group-name'>Mimosa</span></td>
+                    <td class='size-cell'>
+                        1.98
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 10.16162%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>6 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>mimosa_benti</span>
+                                <span class='mesh-size'>1.12</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>mimosa_tengman</span>
+                                <span class='mesh-size'>0.45</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>mimosa_idle_vfx</span>
+                                <span class='mesh-size'>0.19</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>mimosa_ready_vfx</span>
+                                <span class='mesh-size'>0.11</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>mimosa_casting_vfx</span>
+                                <span class='mesh-size'>0.07</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>mimosa_change_vfx</span>
+                                <span class='mesh-size'>0.04</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>30</td>
+                    <td><span class='group-name'>carpet</span></td>
+                    <td class='size-cell'>
+                        1.96
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 10.04206%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>11 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>carpet_2x1</span>
+                                <span class='mesh-size'>0.40</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>carpet_2x2</span>
+                                <span class='mesh-size'>0.40</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>carpet_1x1</span>
+                                <span class='mesh-size'>0.39</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>carpet_change_animal_vfx</span>
+                                <span class='mesh-size'>0.15</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>carpet_1x1_fugai</span>
+                                <span class='mesh-size'>0.13</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>carpet_2x1_fugai</span>
+                                <span class='mesh-size'>0.13</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>carpet_2x2_fugai</span>
+                                <span class='mesh-size'>0.13</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>carpet_animal_tuowei_2_vfx</span>
+                                <span class='mesh-size'>0.08</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>carpet_animal_tuowei_1_vfx</span>
+                                <span class='mesh-size'>0.08</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>carpet_die_vfx</span>
+                                <span class='mesh-size'>0.04</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>carpet_animal_state</span>
+                                <span class='mesh-size'>0.02</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>31</td>
+                    <td><span class='group-name'>WaterBucketAndDrop</span></td>
+                    <td class='size-cell'>
+                        1.95
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 10.00655%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>5 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>WaterBucket</span>
+                                <span class='mesh-size'>0.80</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>WaterBucket_Vfx</span>
+                                <span class='mesh-size'>0.51</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>WaterDrop_Vfx</span>
+                                <span class='mesh-size'>0.35</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>WaterDrop</span>
+                                <span class='mesh-size'>0.22</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>WaterFly</span>
+                                <span class='mesh-size'>0.06</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>32</td>
+                    <td><span class='group-name'>SiegeMiddleHouse</span></td>
+                    <td class='size-cell'>
+                        1.95
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 9.996358%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>jianlao2</span>
+                                <span class='mesh-size'>1.80</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>jianlao2_vfx</span>
+                                <span class='mesh-size'>0.15</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>33</td>
+                    <td><span class='group-name'>PacmansDenV2</span></td>
+                    <td class='size-cell'>
+                        1.92
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 9.83768%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>PacmanDen</span>
+                                <span class='mesh-size'>1.64</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>PacmanDen_vfx</span>
+                                <span class='mesh-size'>0.28</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>34</td>
+                    <td><span class='group-name'>CuckooClock</span></td>
+                    <td class='size-cell'>
+                        1.88
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 9.636658%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>1 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Cuckoo_clock</span>
+                                <span class='mesh-size'>1.88</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>35</td>
+                    <td><span class='group-name'>Skate</span></td>
+                    <td class='size-cell'>
+                        1.69
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 8.676251%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>4 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>skate_lv1_lv2</span>
+                                <span class='mesh-size'>0.63</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>skate_fx</span>
+                                <span class='mesh-size'>0.59</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>skate_change</span>
+                                <span class='mesh-size'>0.27</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>skate_lv3</span>
+                                <span class='mesh-size'>0.20</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>36</td>
+                    <td><span class='group-name'>CuckooBird</span></td>
+                    <td class='size-cell'>
+                        1.69
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 8.673588%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Cuckoo2</span>
+                                <span class='mesh-size'>1.58</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Cuckoo_fx</span>
+                                <span class='mesh-size'>0.10</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Cuckoo_dige</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>37</td>
+                    <td><span class='group-name'>SweepingRobot</span></td>
+                    <td class='size-cell'>
+                        1.65
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 8.465876%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>puffedRice_he</span>
+                                <span class='mesh-size'>1.47</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>change_shuipao</span>
+                                <span class='mesh-size'>0.14</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>casting_shuipao</span>
+                                <span class='mesh-size'>0.04</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>38</td>
+                    <td><span class='group-name'>MagicLamp</span></td>
+                    <td class='size-cell'>
+                        1.56
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 7.991603%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>4 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>magic_lamp_benti</span>
+                                <span class='mesh-size'>1.31</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>magic_lamp_change_vfx</span>
+                                <span class='mesh-size'>0.17</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>magic_lamp_readycasting_vfx</span>
+                                <span class='mesh-size'>0.05</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>magic_lamp_shexian_vfx</span>
+                                <span class='mesh-size'>0.02</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>39</td>
+                    <td><span class='group-name'>SnowMonster</span></td>
+                    <td class='size-cell'>
+                        1.50
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 7.715522%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>4 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SnowMonster_benti</span>
+                                <span class='mesh-size'>1.01</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SnowMonster_casting_vfx_quanping</span>
+                                <span class='mesh-size'>0.24</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SnowMonster_ice</span>
+                                <span class='mesh-size'>0.14</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SnowMonster_casting_vfx</span>
+                                <span class='mesh-size'>0.11</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>40</td>
+                    <td><span class='group-name'>Plane</span></td>
+                    <td class='size-cell'>
+                        1.45
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 7.424828%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>5 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>plane_change_vfx</span>
+                                <span class='mesh-size'>0.73</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>plane</span>
+                                <span class='mesh-size'>0.49</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>plane_casting_vfx</span>
+                                <span class='mesh-size'>0.16</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>plane_casting_lv1_vfx</span>
+                                <span class='mesh-size'>0.06</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>plane_state_casting</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>41</td>
+                    <td><span class='group-name'>MoeBean</span></td>
+                    <td class='size-cell'>
+                        1.42
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 7.316436%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>5 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>bottle_blocker_new</span>
+                                <span class='mesh-size'>0.79</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>bottle_blocker_new_posui</span>
+                                <span class='mesh-size'>0.29</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>bottle_blocker_new_bottle</span>
+                                <span class='mesh-size'>0.17</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>bottle_blocker_new_casting</span>
+                                <span class='mesh-size'>0.13</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>bottle_blocker_new_di</span>
+                                <span class='mesh-size'>0.04</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>42</td>
+                    <td><span class='group-name'>LittleDinosaur</span></td>
+                    <td class='size-cell'>
+                        1.42
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 7.307523%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>8 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>LittleDinosaur_lv2</span>
+                                <span class='mesh-size'>0.47</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>LittleDinosaur_lv3</span>
+                                <span class='mesh-size'>0.32</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>LittleDinosaur_lv1</span>
+                                <span class='mesh-size'>0.29</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>LittleDinosaur_posui</span>
+                                <span class='mesh-size'>0.13</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>LittleDinosaur_lv4</span>
+                                <span class='mesh-size'>0.13</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>LittleDinosaur_change_lv2</span>
+                                <span class='mesh-size'>0.03</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>LittleDinosaur_change_lv1</span>
+                                <span class='mesh-size'>0.03</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>LittleDinosaur_change_lv4_lv3</span>
+                                <span class='mesh-size'>0.03</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>43</td>
+                    <td><span class='group-name'>sheep</span></td>
+                    <td class='size-cell'>
+                        1.37
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 7.052649%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Sheep_benti</span>
+                                <span class='mesh-size'>1.29</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Sheep_dead</span>
+                                <span class='mesh-size'>0.05</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Sheep_gun</span>
+                                <span class='mesh-size'>0.03</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>44</td>
+                    <td><span class='group-name'>Turret</span></td>
+                    <td class='size-cell'>
+                        1.37
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 7.037446%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>5 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>turret_benti_shang</span>
+                                <span class='mesh-size'>1.04</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>turret_vfx</span>
+                                <span class='mesh-size'>0.22</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>turret_vfx_shexian</span>
+                                <span class='mesh-size'>0.07</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>turret_vfx_miaozhun</span>
+                                <span class='mesh-size'>0.04</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>turret_vfx_shexian_head</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>45</td>
+                    <td><span class='group-name'>SuperCuteBall</span></td>
+                    <td class='size-cell'>
+                        1.36
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 6.959635%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ball_super</span>
+                                <span class='mesh-size'>1.18</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ball_super_fx</span>
+                                <span class='mesh-size'>0.17</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ball_super_mask</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>46</td>
+                    <td><span class='group-name'>IceChain</span></td>
+                    <td class='size-cell'>
+                        1.32
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 6.799713%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>1 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>iceChain</span>
+                                <span class='mesh-size'>1.32</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>47</td>
+                    <td><span class='group-name'>Gyro</span></td>
+                    <td class='size-cell'>
+                        1.26
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 6.451874%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Gyro_benti</span>
+                                <span class='mesh-size'>0.84</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Gyro_jiantou</span>
+                                <span class='mesh-size'>0.34</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Gyro_tuowei</span>
+                                <span class='mesh-size'>0.08</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>48</td>
+                    <td><span class='group-name'>SeagullCaptain</span></td>
+                    <td class='size-cell'>
+                        1.23
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 6.310836%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>6 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>sea_animal_captainHaiou</span>
+                                <span class='mesh-size'>0.88</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>casting_vfx_captainHaiou_3x3</span>
+                                <span class='mesh-size'>0.08</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>casting_vfx_captainHaiou_2x3</span>
+                                <span class='mesh-size'>0.08</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>casting_vfx_captainHaiou_2x2</span>
+                                <span class='mesh-size'>0.08</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>casting_vfx_captainHaiou_2x1</span>
+                                <span class='mesh-size'>0.07</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>sea_animal_captainHaiou_state</span>
+                                <span class='mesh-size'>0.04</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>49</td>
+                    <td><span class='group-name'>LightningBird</span></td>
+                    <td class='size-cell'>
+                        1.23
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 6.302864%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>5 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Zapdos</span>
+                                <span class='mesh-size'>0.62</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Zapdos_vfx_shang</span>
+                                <span class='mesh-size'>0.39</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Zapdos_vfx_di</span>
+                                <span class='mesh-size'>0.12</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Zapdos_shandianlian</span>
+                                <span class='mesh-size'>0.05</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Zapdos_idle_lv2_vfx</span>
+                                <span class='mesh-size'>0.05</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>50</td>
+                    <td><span class='group-name'>Thundercloud</span></td>
+                    <td class='size-cell'>
+                        1.20
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 6.146095%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>5 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>cloudling_casting_lv1_fei</span>
+                                <span class='mesh-size'>0.47</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>cloudling_idle</span>
+                                <span class='mesh-size'>0.28</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>cloudling_change_qianyao</span>
+                                <span class='mesh-size'>0.26</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>cloudling_casting_lv1_baozha</span>
+                                <span class='mesh-size'>0.13</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>cloudling_casting_lv1_vfx</span>
+                                <span class='mesh-size'>0.04</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>51</td>
+                    <td><span class='group-name'>Milk</span></td>
+                    <td class='size-cell'>
+                        1.16
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 5.934171%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>9 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>milk_paopao</span>
+                                <span class='mesh-size'>0.87</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>milk_I</span>
+                                <span class='mesh-size'>0.05</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>milk_U</span>
+                                <span class='mesh-size'>0.04</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>milk_L</span>
+                                <span class='mesh-size'>0.04</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>milk_T</span>
+                                <span class='mesh-size'>0.04</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>milk_X</span>
+                                <span class='mesh-size'>0.04</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>milk_baozha</span>
+                                <span class='mesh-size'>0.04</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>milk_corner</span>
+                                <span class='mesh-size'>0.03</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>milk_0</span>
+                                <span class='mesh-size'>0.03</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>52</td>
+                    <td><span class='group-name'>HermitCrab</span></td>
+                    <td class='size-cell'>
+                        1.12
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 5.759664%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>5 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>HermitCrab</span>
+                                <span class='mesh-size'>0.94</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>HermitCrab_baozha_vfx</span>
+                                <span class='mesh-size'>0.09</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>HermitCrab_idle_xingxing_vfx</span>
+                                <span class='mesh-size'>0.06</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>HermitCrab_shexian</span>
+                                <span class='mesh-size'>0.02</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>HermitCrab_num</span>
+                                <span class='mesh-size'>0.00</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>53</td>
+                    <td><span class='group-name'>SeagullMage</span></td>
+                    <td class='size-cell'>
+                        1.10
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 5.656866%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>sea_animal_magicHaiou</span>
+                                <span class='mesh-size'>0.84</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>casting_hit_magicHaiou</span>
+                                <span class='mesh-size'>0.26</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>sea_animal_magicHaiou_state</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>54</td>
+                    <td><span class='group-name'>CherryBomb</span></td>
+                    <td class='size-cell'>
+                        1.07
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 5.476394%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>CherryBomb</span>
+                                <span class='mesh-size'>0.96</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>CherryBomb_vfx</span>
+                                <span class='mesh-size'>0.11</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>55</td>
+                    <td><span class='group-name'>WindTunnel</span></td>
+                    <td class='size-cell'>
+                        1.04
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 5.315786%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>8 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>windTunnel_bing_vfx</span>
+                                <span class='mesh-size'>0.34</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>windTunnel_dige</span>
+                                <span class='mesh-size'>0.27</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>windTunnel_bing_vfx_posui</span>
+                                <span class='mesh-size'>0.20</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>windTunnel_switch_on</span>
+                                <span class='mesh-size'>0.07</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>windTunnel_shexian</span>
+                                <span class='mesh-size'>0.07</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>windTunnel_bing</span>
+                                <span class='mesh-size'>0.05</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>windTunnel_switch_off</span>
+                                <span class='mesh-size'>0.04</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>windTunnel_bian</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>56</td>
+                    <td><span class='group-name'>BlackCuteBall</span></td>
+                    <td class='size-cell'>
+                        1.02
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 5.244243%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>1 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ball_black</span>
+                                <span class='mesh-size'>1.02</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>57</td>
+                    <td><span class='group-name'>sheeplane</span></td>
+                    <td class='size-cell'>
+                        1.00
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 5.129926%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>4 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SheepLane_caodi</span>
+                                <span class='mesh-size'>0.51</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SheepLane_zhalan</span>
+                                <span class='mesh-size'>0.20</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SheepLane_caocong</span>
+                                <span class='mesh-size'>0.16</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SheepLane_pai</span>
+                                <span class='mesh-size'>0.12</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>58</td>
+                    <td><span class='group-name'>binggun</span></td>
+                    <td class='size-cell'>
+                        0.95
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 4.897854%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>7 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>binggun</span>
+                                <span class='mesh-size'>0.25</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>binggun_hanqi</span>
+                                <span class='mesh-size'>0.14</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>binggun_change_lv1to0_vfx</span>
+                                <span class='mesh-size'>0.14</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>binggun_change_lv4to3_vfx</span>
+                                <span class='mesh-size'>0.13</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>binggun_change_lv2to1_vfx</span>
+                                <span class='mesh-size'>0.12</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>binggun_change_lv3to2_vfx</span>
+                                <span class='mesh-size'>0.09</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>binggun_change_lv5to4_vfx</span>
+                                <span class='mesh-size'>0.08</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>59</td>
+                    <td><span class='group-name'>ChipMunk</span></td>
+                    <td class='size-cell'>
+                        0.95
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 4.891595%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>7 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chipmunk_change_idle</span>
+                                <span class='mesh-size'>0.43</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chipmunk_casting</span>
+                                <span class='mesh-size'>0.25</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chipmunk_change_4to3_3to2</span>
+                                <span class='mesh-size'>0.11</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chipmunk_vfx_shengji</span>
+                                <span class='mesh-size'>0.09</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chipmunk_vfx</span>
+                                <span class='mesh-size'>0.06</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chipmunk_state</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chipmunk_jiantou</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>60</td>
+                    <td><span class='group-name'>MosaicPic</span></td>
+                    <td class='size-cell'>
+                        0.95
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 4.875737%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>4 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Pixel_icon</span>
+                                <span class='mesh-size'>0.37</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Pixel_bitong</span>
+                                <span class='mesh-size'>0.34</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Pixel_yumaobi</span>
+                                <span class='mesh-size'>0.18</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Pixel_click</span>
+                                <span class='mesh-size'>0.05</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>61</td>
+                    <td><span class='group-name'>ColorFilter</span></td>
+                    <td class='size-cell'>
+                        0.87
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 4.488944%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>6 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>color_filter_benti</span>
+                                <span class='mesh-size'>0.31</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>color_filter_change_lv1tolv0_posui</span>
+                                <span class='mesh-size'>0.16</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>color_filter_change_lv3tolv2_posui</span>
+                                <span class='mesh-size'>0.11</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>color_filter_change_lv2tolv1_posui</span>
+                                <span class='mesh-size'>0.11</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>color_filter_change_lv4tolv3_posui</span>
+                                <span class='mesh-size'>0.11</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>color_filter_change_lv5tolv4_posui</span>
+                                <span class='mesh-size'>0.08</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>62</td>
+                    <td><span class='group-name'>Marshmallow</span></td>
+                    <td class='size-cell'>
+                        0.85
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 4.359033%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>1 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Marshmallow</span>
+                                <span class='mesh-size'>0.85</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>63</td>
+                    <td><span class='group-name'>SideTurnTile</span></td>
+                    <td class='size-cell'>
+                        0.83
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 4.285267%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>1 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SideTurnTile</span>
+                                <span class='mesh-size'>0.83</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>64</td>
+                    <td><span class='group-name'>SunFlask</span></td>
+                    <td class='size-cell'>
+                        0.82
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 4.187944%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SunFlask_benti</span>
+                                <span class='mesh-size'>0.68</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SunFlask_change_lv1to0_vfx</span>
+                                <span class='mesh-size'>0.11</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SunFlask_sun</span>
+                                <span class='mesh-size'>0.03</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>65</td>
+                    <td><span class='group-name'>Ghost</span></td>
+                    <td class='size-cell'>
+                        0.80
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 4.099359%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ghost_benti</span>
+                                <span class='mesh-size'>0.50</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ghost_vfx</span>
+                                <span class='mesh-size'>0.30</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>66</td>
+                    <td><span class='group-name'>SunFlower</span></td>
+                    <td class='size-cell'>
+                        0.77
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 3.96508%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>sunflower_benti</span>
+                                <span class='mesh-size'>0.43</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>sunflower_casting_vfx</span>
+                                <span class='mesh-size'>0.28</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>sunflower_change_vfx</span>
+                                <span class='mesh-size'>0.06</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>67</td>
+                    <td><span class='group-name'>PairingLock</span></td>
+                    <td class='size-cell'>
+                        0.76
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 3.903205%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>PairingLock</span>
+                                <span class='mesh-size'>0.62</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>PairingLock_change_lock_lv1to0_xiangzi</span>
+                                <span class='mesh-size'>0.11</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>PairingLock_change_lock_lv1to0_suo</span>
+                                <span class='mesh-size'>0.04</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>68</td>
+                    <td><span class='group-name'>orange</span></td>
+                    <td class='size-cell'>
+                        0.76
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 3.878581%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>5 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SugarJar</span>
+                                <span class='mesh-size'>0.38</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SugarJar_posui3to2</span>
+                                <span class='mesh-size'>0.15</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SugarJar_posui1to0</span>
+                                <span class='mesh-size'>0.09</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SugarJar_posui2to1</span>
+                                <span class='mesh-size'>0.08</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>SugarJar_Collect</span>
+                                <span class='mesh-size'>0.06</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>69</td>
+                    <td><span class='group-name'>LuckyBagParty</span></td>
+                    <td class='size-cell'>
+                        0.75
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 3.83034%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>1 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>pt_icon</span>
+                                <span class='mesh-size'>0.75</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>70</td>
+                    <td><span class='group-name'>Butterfly</span></td>
+                    <td class='size-cell'>
+                        0.75
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 3.827069%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>butterfly_benti</span>
+                                <span class='mesh-size'>0.63</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>butterfly_casting_vfx_daji</span>
+                                <span class='mesh-size'>0.06</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>butterfly_casting_vfx_tuowei</span>
+                                <span class='mesh-size'>0.05</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>71</td>
+                    <td><span class='group-name'>MilkBottle</span></td>
+                    <td class='size-cell'>
+                        0.66
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 3.386697%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>4 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>milkbottle_lv1_vfx</span>
+                                <span class='mesh-size'>0.44</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>milkbottle_change</span>
+                                <span class='mesh-size'>0.12</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>milkbottle_benti</span>
+                                <span class='mesh-size'>0.06</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>milkbottle_baozha</span>
+                                <span class='mesh-size'>0.04</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>72</td>
+                    <td><span class='group-name'>MagicStatue</span></td>
+                    <td class='size-cell'>
+                        0.65
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 3.318406%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>8 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>MagicStatue_state_idle_changevfx_castinglv1</span>
+                                <span class='mesh-size'>0.24</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>MagicStatue_change_lv3</span>
+                                <span class='mesh-size'>0.07</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>MagicStatue_change_lv4</span>
+                                <span class='mesh-size'>0.07</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>MagicStatue_change_lv5</span>
+                                <span class='mesh-size'>0.07</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>MagicStatue_dead_lv1</span>
+                                <span class='mesh-size'>0.06</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>MagicStatue_casting_lv1_vfx_zhixian</span>
+                                <span class='mesh-size'>0.05</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>MagicStatue_casting_lv1_shexian</span>
+                                <span class='mesh-size'>0.05</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>MagicStatue_readycasting_lv1</span>
+                                <span class='mesh-size'>0.03</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>73</td>
+                    <td><span class='group-name'>WanSheng</span></td>
+                    <td class='size-cell'>
+                        0.64
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 3.292724%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>LotusBag_fugai</span>
+                                <span class='mesh-size'>0.48</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>LotusBag_di</span>
+                                <span class='mesh-size'>0.13</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>LotusBag_shexian</span>
+                                <span class='mesh-size'>0.04</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>74</td>
+                    <td><span class='group-name'>Snail</span></td>
+                    <td class='size-cell'>
+                        0.62
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 3.174283%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>snail_benti</span>
+                                <span class='mesh-size'>0.56</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>snail_jiantou</span>
+                                <span class='mesh-size'>0.06</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>75</td>
+                    <td><span class='group-name'>Chocolate</span></td>
+                    <td class='size-cell'>
+                        0.60
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 3.105719%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>12 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chocolate_fx</span>
+                                <span class='mesh-size'>0.39</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chocolate_change</span>
+                                <span class='mesh-size'>0.14</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chocolate_collect</span>
+                                <span class='mesh-size'>0.03</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chocolate_state_1ge_youshang</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chocolate_state_1ge_youxia</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chocolate_state_1ge_zuoshang</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chocolate_state_1ge_zuoxia</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chocolate_state_2ge_heng_you</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chocolate_state_2ge_heng_zuo</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chocolate_state_2ge_shu_you</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chocolate_state_2ge_shu_zuo</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chocolate_state_4ge</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>76</td>
+                    <td><span class='group-name'>BiscuitV2</span></td>
+                    <td class='size-cell'>
+                        0.58
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 2.9972%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>4 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Biscui_Body</span>
+                                <span class='mesh-size'>0.29</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Biscui_Cream_change</span>
+                                <span class='mesh-size'>0.17</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Biscuit_benti</span>
+                                <span class='mesh-size'>0.07</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Biscui_Cream</span>
+                                <span class='mesh-size'>0.05</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>77</td>
+                    <td><span class='group-name'>canevine</span></td>
+                    <td class='size-cell'>
+                        0.58
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 2.986896%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>5 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>canevine_hua</span>
+                                <span class='mesh-size'>0.34</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>canevine_yezi</span>
+                                <span class='mesh-size'>0.09</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>canevine_casting</span>
+                                <span class='mesh-size'>0.08</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>canevine_dead_hua</span>
+                                <span class='mesh-size'>0.06</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>canevine_state</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>78</td>
+                    <td><span class='group-name'>Puffer</span></td>
+                    <td class='size-cell'>
+                        0.53
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 2.721913%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Puffer_new</span>
+                                <span class='mesh-size'>0.48</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Puffer_casting_lv1_fx</span>
+                                <span class='mesh-size'>0.05</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>79</td>
+                    <td><span class='group-name'>BiscuitV2Effect</span></td>
+                    <td class='size-cell'>
+                        0.51
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 2.631133%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Biscuit_change_lv1</span>
+                                <span class='mesh-size'>0.34</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Biscuit_change_lv2</span>
+                                <span class='mesh-size'>0.10</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Biscuit_change_lv3</span>
+                                <span class='mesh-size'>0.07</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>80</td>
+                    <td><span class='group-name'>Lotus</span></td>
+                    <td class='size-cell'>
+                        0.50
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 2.579847%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>lotus</span>
+                                <span class='mesh-size'>0.33</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>lotus_lv1</span>
+                                <span class='mesh-size'>0.17</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>81</td>
+                    <td><span class='group-name'>Biscuit</span></td>
+                    <td class='size-cell'>
+                        0.43
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 2.21325%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>4 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Biscuit_change_lv1</span>
+                                <span class='mesh-size'>0.15</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Biscuit_change_lv2</span>
+                                <span class='mesh-size'>0.11</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Biscuit_change_lv3</span>
+                                <span class='mesh-size'>0.10</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Biscuit_benti</span>
+                                <span class='mesh-size'>0.08</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>82</td>
+                    <td><span class='group-name'>SeaPenguin</span></td>
+                    <td class='size-cell'>
+                        0.38
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 1.969993%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>sea_animal_qie_collect</span>
+                                <span class='mesh-size'>0.38</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>sea_animal_qie_state</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>83</td>
+                    <td><span class='group-name'>CandyBombBase</span></td>
+                    <td class='size-cell'>
+                        0.37
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 1.921821%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>CandyBombBase</span>
+                                <span class='mesh-size'>0.26</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>CandyBombBase_vfx</span>
+                                <span class='mesh-size'>0.12</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>84</td>
+                    <td><span class='group-name'>SeaBear</span></td>
+                    <td class='size-cell'>
+                        0.37
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 1.897363%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>sea_animal_xiong_collect</span>
+                                <span class='mesh-size'>0.36</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>sea_animal_xiong_state</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>85</td>
+                    <td><span class='group-name'>SeaSeal</span></td>
+                    <td class='size-cell'>
+                        0.36
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 1.869144%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>sea_animal_haibao_collect</span>
+                                <span class='mesh-size'>0.36</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>sea_animal_haibao_state</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>86</td>
+                    <td><span class='group-name'>HoneyV2</span></td>
+                    <td class='size-cell'>
+                        0.34
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 1.726705%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>1 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Honey</span>
+                                <span class='mesh-size'>0.34</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>87</td>
+                    <td><span class='group-name'>Marshmallow_machine</span></td>
+                    <td class='size-cell'>
+                        0.32
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 1.658454%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Marshmallow_machine_vfx</span>
+                                <span class='mesh-size'>0.19</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Marshmallow_machine</span>
+                                <span class='mesh-size'>0.13</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>88</td>
+                    <td><span class='group-name'>Honey</span></td>
+                    <td class='size-cell'>
+                        0.32
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 1.654889%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>1 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Honey</span>
+                                <span class='mesh-size'>0.32</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>89</td>
+                    <td><span class='group-name'>SandV2</span></td>
+                    <td class='size-cell'>
+                        0.27
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 1.366819%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>1 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>sand</span>
+                                <span class='mesh-size'>0.27</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>90</td>
+                    <td><span class='group-name'>ChargingStation</span></td>
+                    <td class='size-cell'>
+                        0.25
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 1.282249%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>1 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>water</span>
+                                <span class='mesh-size'>0.25</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>91</td>
+                    <td><span class='group-name'>ChannelSoil</span></td>
+                    <td class='size-cell'>
+                        0.25
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 1.271063%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>4 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ChannelDirt_change_lv1tolv0</span>
+                                <span class='mesh-size'>0.11</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ChannelDirt_change_lv3tolv2</span>
+                                <span class='mesh-size'>0.06</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ChannelDirt_change_lv2tolv1</span>
+                                <span class='mesh-size'>0.06</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ChannelDirt_state</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>92</td>
+                    <td><span class='group-name'>Chameleon</span></td>
+                    <td class='size-cell'>
+                        0.18
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 0.9079638%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>1 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>chameleon</span>
+                                <span class='mesh-size'>0.18</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>93</td>
+                    <td><span class='group-name'>Firecracker</span></td>
+                    <td class='size-cell'>
+                        0.17
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 0.8728782%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>3 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Firecracker</span>
+                                <span class='mesh-size'>0.09</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>casting_vfx</span>
+                                <span class='mesh-size'>0.07</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>Firecracker_vfx</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>94</td>
+                    <td><span class='group-name'>ChannelWater</span></td>
+                    <td class='size-cell'>
+                        0.15
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 0.7751539%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ChannelWater_born</span>
+                                <span class='mesh-size'>0.08</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>ChannelWater_idle</span>
+                                <span class='mesh-size'>0.08</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>95</td>
+                    <td><span class='group-name'>SnailPortal</span></td>
+                    <td class='size-cell'>
+                        0.14
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 0.7133574%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>1 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>snail_qidian</span>
+                                <span class='mesh-size'>0.14</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>96</td>
+                    <td><span class='group-name'>WoodenStake</span></td>
+                    <td class='size-cell'>
+                        0.13
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 0.6654797%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>stake_change_lv3tolv0</span>
+                                <span class='mesh-size'>0.06</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>stake_benti</span>
+                                <span class='mesh-size'>0.06</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>97</td>
+                    <td><span class='group-name'>ChannelLotus</span></td>
+                    <td class='size-cell'>
+                        0.08
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 0.3855102%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>2 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>WaterLily_change_idle</span>
+                                <span class='mesh-size'>0.07</span>
+                            </div>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>WaterLily_state</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>98</td>
+                    <td><span class='group-name'>SiegeHpBar</span></td>
+                    <td class='size-cell'>
+                        0.01
+                        <div class='size-bar'>
+                            <div class='size-fill' style='width: 0.03426278%'></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class='mesh-count'>1 个mesh</span>
+                        <div class='mesh-list'>
+                            <div class='mesh-item'>
+                                <span class='mesh-name'>xuetiao</span>
+                                <span class='mesh-size'>0.01</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class='footer'>
+            报表生成系统 | 数据仅供参考 | 最后更新: 2026-01-15 18:18
+        </div>
+    </div>
+</body>
+</html>
